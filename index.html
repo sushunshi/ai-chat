@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>予予不吃鱼 / 在线AI</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="logo.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="logo.jpg" class="logo-img" alt="logo">
+        <span class="logo-text">予予不吃鱼</span>
+        <span class="logo-divider">/</span>
+        <span class="logo-sub">在线AI</span>
+        <span class="model-badge" id="modelBadge">GPT-5.4</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">检查中...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主容器 -->
+  <main class="main-container">
+
+    <!-- 聊天区 -->
+    <div class="chat-area" id="chatArea">
+      <!-- 空状态 -->
+      <div class="chat-empty" id="chatEmpty">
+        <img src="logo.jpg" class="empty-logo" alt="logo">
+        <h2 class="empty-title">予予不吃鱼 · 在线 AI</h2>
+        <p class="empty-desc">GPT-5.4 帮你推理分析，解答问题</p>
+        <div class="setup-tip" id="setupTip">
+          <span class="setup-icon">🟢</span>
+          <span>服务已就绪，直接开始对话</span>
+        </div>
+        <div class="suggestion-list">
+          <button class="suggestion-chip" data-prompt="用简单的语言解释量子力学是什么">解释量子力学</button>
+          <button class="suggestion-chip" data-prompt="帮我分析一下当前AI行业的发展趋势">AI行业趋势</button>
+          <button class="suggestion-chip" data-prompt="写一篇关于环境保护的议论文提纲">写作文提纲</button>
+          <button class="suggestion-chip" data-prompt="如何学习编程？给一个三个月的学习计划">编程学习计划</button>
+        </div>
+      </div>
+
+      <!-- 消息列表 -->
+      <div class="messages" id="messages" hidden></div>
+
+      <!-- 加载指示 -->
+      <div class="thinking-indicator" id="thinkingIndicator" hidden>
+        <div class="thinking-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="thinking-text">AI 思考中...</span>
+      </div>
+    </div>
+
+    <!-- 底部输入区 -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="promptInput"
+          class="chat-input"
+          rows="1"
+          placeholder="输入你的问题，Enter发送，Shift+Enter换行..."
+        ></textarea>
+        <div class="input-actions">
+          <details class="settings-dropdown">
+            <summary class="settings-btn" title="参数设置">⚙️</summary>
+            <div class="settings-panel">
+              <div class="setting-row">
+                <label>后端地址</label>
+                <input type="text" id="backendUrlInput" class="api-key-input" placeholder="留空=同域 http://你的IP:3000">
+              </div>
+              <div class="setting-row">
+                <label>温度</label>
+                <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                <span id="tempValue">0.7</span>
+              </div>
+              <div class="setting-row">
+                <label>最大Token</label>
+                <select id="maxTokens">
+                  <option value="2048">2,048</option>
+                  <option value="4096" selected>4,096</option>
+                  <option value="8192">8,192</option>
+                  <option value="16384">16,384</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <label>流式输出</label>
+                <label class="toggle">
+                  <input type="checkbox" id="streamToggle" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </details>
+          <button class="send-btn" id="sendBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 18L18 10 2 2v6l12 2L2 12v6z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="footer-hint">予予不吃鱼 · 在线AI | 内容由 AI 生成，请甄别使用</p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
